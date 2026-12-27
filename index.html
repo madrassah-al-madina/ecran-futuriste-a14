@@ -1,51 +1,113 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111f"><link rel="manifest" href="manifest.webmanifest">
-<title>Écran Futuriste</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020812">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Écran Futuriste · La Réunion</title>
 <style>
-:root{color-scheme:dark;--cyan:#73e5ef;--muted:#91a9bc}*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#193956 0,#091625 45%,#050b13 100%);color:#effaff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100svh;overflow:hidden}
-main{height:100svh;width:100vw;padding:3.2vh 4vw;display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1.2fr 1fr;gap:2.2vw}
-.panel{border:1px solid #6ed9e522;background:linear-gradient(145deg,#10263a99,#081522bb);border-radius:24px;padding:2.4vh 2.5vw;box-shadow:0 12px 50px #0005;position:relative;overflow:hidden}
-.panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#ffffff06,transparent 35%)}
-.clock{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center}
-.time{font-size:clamp(76px,13vw,190px);font-weight:250;letter-spacing:-.075em;line-height:.95;font-variant-numeric:tabular-nums;color:#f4fdff;text-shadow:0 0 42px #58d8eb35}
-.date{font-size:clamp(18px,2.4vw,34px);color:var(--cyan);margin-top:2.5vh;font-weight:400;letter-spacing:.04em}
-.small{color:var(--muted);font-size:clamp(12px,1.15vw,17px);letter-spacing:.14em;text-transform:uppercase}
-.weather{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center}
-.temp{font-size:clamp(55px,8vw,112px);font-weight:250;line-height:1.1;margin:.6vh 0}
-.weatherline{font-size:clamp(16px,1.6vw,23px);color:#c3d6e4}
-.bottom{grid-column:1/3;grid-row:2;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2vw}
-.prayers{display:flex;flex-direction:column;justify-content:center}
-.prayergrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw;margin-top:2vh}
-.prayer{text-align:center;padding:1.4vh .4vw;background:#ffffff08;border-radius:14px}
-.prayer b{display:block;font-size:clamp(17px,2vw,29px);font-weight:450;color:#e9fbff;margin-top:.7vh}
-.prayer span{font-size:clamp(10px,1vw,14px);color:var(--muted)}
-.sun,.moon{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.value{font-size:clamp(28px,3.8vw,54px);color:var(--cyan);font-weight:300;margin-top:1.4vh}
-.sub{color:var(--muted);font-size:clamp(12px,1.2vw,17px);margin-top:.5vh}
-@media (orientation:portrait){body{overflow:auto}main{height:auto;min-height:100svh;grid-template-columns:1fr;grid-template-rows:auto;gap:14px;padding:16px}.clock,.weather,.bottom{grid-column:1;grid-row:auto}.clock{min-height:32vh}.weather{min-height:22vh}.bottom{grid-template-columns:1fr 1fr}.prayers{grid-column:1/3}.sun,.moon{min-height:130px}}
-</style></head>
-<body><main>
-<section class="panel clock"><div class="small">Saint-Denis · La Réunion</div><div class="time" id="time">--:--</div><div class="date" id="date">Chargement…</div></section>
-<section class="panel weather"><div class="small">Météo actuelle</div><div class="temp" id="temp">--°</div><div class="weatherline" id="weather">Chargement de la météo…</div><div class="sub" id="feels"></div></section>
-<section class="bottom">
-<div class="panel prayers"><div class="small">Horaires de prière</div><div class="prayergrid" id="prayers"><div class="prayer"><span>Fajr</span><b>--:--</b></div><div class="prayer"><span>Dhuhur</span><b>--:--</b></div><div class="prayer"><span>Asr</span><b>--:--</b></div><div class="prayer"><span>Maghrib</span><b>--:--</b></div><div class="prayer"><span>Isha</span><b>--:--</b></div></div></div>
-<div class="panel sun"><div class="small">Soleil</div><div class="value" id="sunrise">--:--</div><div class="sub">Lever du soleil</div><div class="value" id="sunset">--:--</div><div class="sub">Coucher du soleil</div></div>
-<div class="panel moon"><div class="small">Cycle lunaire</div><div class="value" id="moon">🌙</div><div class="sub" id="moontext">Phase de la lune</div><div class="sub" id="updated">Données actualisées automatiquement</div></div>
-</section></main>
+:root{color-scheme:dark;--cyan:#00cfff;--blue:#168cff;--ice:#dcecff;--muted:#a9c5d9;--line:#00bfff55}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020710;color:#edf8ff;font-family:Arial,Helvetica,sans-serif}
+body{background:radial-gradient(ellipse at 50% 46%,#082344 0%,#03101e 38%,#01050b 78%)}
+#scene{position:relative;width:100vw;height:100svh;min-height:320px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#06254b88 0,transparent 34%),linear-gradient(180deg,#01050b 0%,#020914 60%,#03101c 100%)}
+.stars{position:absolute;inset:0;opacity:.65;background-image:radial-gradient(#17caff 1px,transparent 1.5px),radial-gradient(#8bdfff 1px,transparent 1.5px);background-size:39px 43px,71px 67px;background-position:4px 10px,23px 31px;mask-image:linear-gradient(#fff,transparent 85%)}
+.frame{position:absolute;inset:2.4% 1.2%;border:1px solid #087ab455;clip-path:polygon(0 4%,2% 0,98% 0,100% 4%,100% 96%,98% 100%,2% 100%,0 96%);pointer-events:none}
+.frame:before,.frame:after{content:"";position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#00bfff 8%,transparent 18%,transparent 82%,#00bfff 92%,transparent)}
+.frame:before{top:0}.frame:after{bottom:0}
+.mountains{position:absolute;left:22%;right:22%;bottom:13%;height:24%;background:linear-gradient(180deg,#0c2b4d,#020a15 70%);clip-path:polygon(0 76%,8% 52%,13% 64%,22% 30%,29% 56%,39% 20%,46% 52%,54% 37%,62% 66%,72% 29%,81% 58%,90% 40%,100% 76%,100% 100%,0 100%);filter:drop-shadow(0 0 15px #087bcf)}
+.mountains:after{content:"";position:absolute;inset:70% 0 0;background:linear-gradient(180deg,#061b30,#01060d)}
+.sea{position:absolute;left:24%;right:24%;bottom:8%;height:12%;background:linear-gradient(180deg,#092b4b99,#01060d);border-top:1px solid #1d8acb55;filter:blur(1px)}
+.left{position:absolute;left:2.7%;top:6%;width:28%;height:88%;display:grid;grid-template-rows:1.12fr .95fr .9fr;gap:2.1%}
+.right{position:absolute;right:2.7%;top:6%;width:28.5%;height:88%;display:grid;grid-template-rows:1.05fr 1.2fr;gap:3.2%}
+.panel{position:relative;border:1px solid #078fc477;background:linear-gradient(135deg,#020b16d9,#020914c9);clip-path:polygon(0 18px,18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px));padding:2.2% 5%;min-height:0}
+.panel:before{content:"";position:absolute;inset:0;border-top:1px solid #00cfff30;pointer-events:none}
+.heading{color:var(--cyan);font-size:clamp(10px,1.08vw,20px);letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:3%}
+.weather-main{display:flex;align-items:center;gap:7%;height:57%}
+.weather-icon{font-size:clamp(38px,5.1vw,90px);color:#39bfff;text-shadow:0 0 18px #078dff}
+.temperature{font-size:clamp(34px,4vw,70px);font-weight:300;line-height:1;color:#f0f7ff}
+.temperature small{font-size:.42em;vertical-align:top}
+.description{font-size:clamp(9px,.95vw,17px);color:var(--cyan);margin-top:7px;text-transform:uppercase}
+.weather-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #0b5b7a66;padding-top:3%;gap:3%}
+.stat{font-size:clamp(8px,.72vw,13px);color:#b6cbd9;border-right:1px solid #0b5b7a66;padding-left:4%}
+.stat:last-child{border:0}.stat b{display:block;color:#f0f8ff;font-size:clamp(11px,1.05vw,19px);font-weight:400;margin-top:5px}.stat i{color:var(--cyan);font-style:normal;margin-right:5px}
+.prayergrid{display:grid;grid-template-columns:repeat(5,1fr);height:68%;align-items:center}
+.prayer{text-align:center;border-right:1px solid #0878a955;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-around}
+.prayer:last-child{border:0}.prayer span{font-size:clamp(8px,.75vw,14px);color:var(--cyan);text-transform:uppercase}
+.prayer .picon{font-size:clamp(16px,1.65vw,30px);color:#00bfff}.prayer b{font-size:clamp(11px,1.18vw,21px);font-weight:400}
+.moonrow{display:flex;align-items:center;gap:8%;height:78%}
+.moonvisual{width:32%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 40%,#dcecff 0 1%,#6c8ba8 18%,#091727 50%,#01050a 69%);box-shadow:0 0 20px #159bff35;position:relative;overflow:hidden}
+.moonvisual:after{content:"";position:absolute;inset:-8% -35% -8% 40%;border-radius:50%;background:#01050b;box-shadow:-7px 0 8px #9dc9ed66}
+.moonname{font-size:clamp(12px,1.15vw,21px);color:var(--cyan);text-transform:uppercase}
+.moonage{font-size:clamp(9px,.9vw,16px);margin-top:9px}
+.moonbar{height:7px;width:100%;background:#172c40;border-radius:10px;margin-top:12px;overflow:hidden}.moonbar span{display:block;height:100%;width:22%;background:var(--cyan);border-radius:10px}
+.center{position:absolute;left:30%;top:3%;width:40%;height:78%;display:flex;align-items:center;justify-content:center}
+.ring{position:absolute;width:min(67vw,92vh);height:min(67vw,92vh);max-width:100%;max-height:100%;aspect-ratio:1;border-radius:50%;border:1px solid #008bdb88;box-shadow:0 0 0 7px #007dcb12,0 0 0 13px #007dcb33,0 0 28px #007dcb44,inset 0 0 32px #007dcb20}
+.ring:before{content:"";position:absolute;inset:5%;border-radius:50%;border:2px dotted #00bfff99;box-shadow:0 0 15px #00aaff55}
+.ring:after{content:"";position:absolute;inset:-2%;border-radius:50%;border:3px solid transparent;border-top-color:#00bfff;border-bottom-color:#0875d8;filter:drop-shadow(0 0 7px #00aaff);transform:rotate(-25deg)}
+.ring2{position:absolute;width:91%;height:91%;border-radius:50%;border:1px solid #168cff44}
+.clockface{position:relative;z-index:2;text-align:center;width:100%;padding:0 2% 4%;text-shadow:0 0 24px #178cff55}
+.time{font-family:"Arial",monospace;font-size:clamp(64px,9vw,165px);font-weight:300;letter-spacing:-.07em;white-space:nowrap;color:#eaf4ff;line-height:1;text-shadow:0 0 18px #8abfff77}
+.seconds{font-size:.48em;color:var(--cyan);letter-spacing:-.05em}
+.weekday{font-size:clamp(12px,1.3vw,24px);letter-spacing:.3em;color:#9bdfff;margin-top:4%}
+.longdate{font-size:clamp(18px,2vw,37px);letter-spacing:.16em;margin-top:1.5%;white-space:nowrap}
+.location{margin-top:3%;padding-top:2%;border-top:1px solid #0d77ba66;color:var(--cyan);font-size:clamp(13px,1.45vw,27px);letter-spacing:.22em}
+.coords{font-size:clamp(10px,1vw,18px);margin-top:1.5%;color:#d2e6f8}
+.calendar-title{font-size:clamp(13px,1.25vw,23px);color:var(--cyan);letter-spacing:.08em;margin-bottom:4%}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.calendar div{padding:5px 0;font-size:clamp(9px,.95vw,17px);border:1px solid transparent}
+.calendar .dow{color:var(--cyan);font-size:clamp(8px,.8vw,15px);text-transform:uppercase}
+.calendar .today{border-color:var(--cyan);border-radius:7px;color:var(--cyan);box-shadow:0 0 12px #00bfff33}
+.eventbody{display:flex;align-items:center;gap:5%;margin:7% 0 6%;font-size:clamp(10px,1vw,18px)}
+.eventicon{width:clamp(42px,4.2vw,76px);height:clamp(42px,4.2vw,76px);border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:clamp(20px,2vw,36px);flex-shrink:0}
+.eventbody b{font-weight:500;display:block;margin-bottom:8px}.eventbody span{color:#c6dcec}
+.quote{border-top:1px solid #0b679a66;padding-top:5%;color:#a9d8ee;font-size:clamp(10px,1.08vw,20px);line-height:1.6;font-style:italic}
+.quote strong{display:block;color:var(--cyan);font-style:normal;font-weight:400;margin-top:7px}
+.bottomline{position:absolute;left:28%;right:28%;bottom:3.7%;height:8%;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center}
+.bottomitem{display:flex;align-items:center;justify-content:center;gap:7%;border-right:1px solid #00a8e955}
+.bottomitem:last-child{border:0}.sunicon{font-size:clamp(23px,2.4vw,44px);color:#f4d45e}
+.bottomitem small{display:block;color:#d7e8f4;font-size:clamp(8px,.7vw,13px);text-transform:uppercase}.bottomitem b{font-size:clamp(13px,1.2vw,22px);font-weight:400}
+.elapsed{width:clamp(28px,3vw,55px);aspect-ratio:1;border-radius:50%;border:2px solid #168cff;border-right-color:#1b3d5a;transform:rotate(-45deg)}
+@media(max-aspect-ratio:1/1){html,body{overflow:auto}#scene{height:auto;min-height:100svh;overflow:visible;padding:16px;display:flex;flex-direction:column;gap:12px}.frame,.stars,.mountains,.sea{display:none}.left,.right,.center,.bottomline{position:relative;inset:auto;width:100%;height:auto}.left{display:flex;flex-direction:column}.panel{min-height:150px;padding:18px}.weather{min-height:170px}.prayers{min-height:150px}.moon{min-height:140px}.center{height:340px;order:-1}.ring{width:310px;height:310px;max-width:90vw;max-height:90vw}.time{font-size:clamp(56px,15vw,90px)}.longdate{font-size:17px}.right{display:flex;flex-direction:column}.bottomline{height:auto;min-height:90px;left:auto;right:auto;display:grid;grid-template-columns:repeat(3,1fr);order:3}.bottomitem{gap:4%}.bottomitem b{font-size:13px}}
+</style>
+</head>
+<body><div id="scene">
+<div class="stars"></div><div class="mountains"></div><div class="sea"></div><div class="frame"></div>
+<div class="left">
+<section class="panel weather">
+<div class="heading">Météo · Saint-Denis</div>
+<div class="weather-main"><div class="weather-icon" id="weatherIcon">☾</div><div><div class="temperature"><span id="temp">--</span><small>°C</small></div><div class="description" id="weatherText">Chargement…</div></div></div>
+<div class="weather-stats"><div class="stat"><i>◉</i> HUMIDITÉ<b id="humidity">--%</b></div><div class="stat"><i>≋</i> VENT<b id="wind">-- km/h</b></div><div class="stat"><i>☼</i> UV INDEX<b id="uv">--</b></div></div>
+</section>
+<section class="panel">
+<div class="heading">Horaires de prière</div>
+<div class="prayergrid" id="prayers">
+<div class="prayer"><span>Fajr</span><div class="picon">☼</div><b>--:--</b></div><div class="prayer"><span>Dhuhr</span><div class="picon">☼</div><b>--:--</b></div><div class="prayer"><span>Asr</span><div class="picon">☼</div><b>--:--</b></div><div class="prayer"><span>Maghrib</span><div class="picon">☼</div><b>--:--</b></div><div class="prayer"><span>Isha</span><div class="picon">☾</div><b>--:--</b></div>
+</div></section>
+<section class="panel"><div class="heading">Phase lunaire</div><div class="moonrow"><div class="moonvisual"></div><div style="flex:1"><div class="moonname" id="moonName">Croissant</div><div class="moonage" id="moonAge">Âge : --%</div><div class="description" style="font-size:clamp(8px,.7vw,13px);margin-top:12px">Illumination</div><div class="moonbar"><span id="moonBar"></span></div></div></div></section>
+</div>
+<div class="center"><div class="ring"></div><div class="ring2"></div><div class="clockface"><div class="time"><span id="hours">--:--</span><span class="seconds" id="seconds">:--</span></div><div class="weekday" id="weekday">—</div><div class="longdate" id="longdate">—</div><div class="location">⌖ LA RÉUNION</div><div class="coords">20.8789° S, 55.4481° E</div></div></div>
+<div class="right">
+<section class="panel"><div class="calendar-title" id="monthTitle">—</div><div class="calendar" id="calendar"></div></section>
+<section class="panel"><div class="heading">Événements du jour</div><div class="eventbody"><div class="eventicon">▦</div><div><b>Aucun événement</b><span>Profitez de votre journée !</span></div></div><div class="quote">“ Le futur appartient à ceux qui croient en la beauté de leurs rêves.<strong>– Eleanor Roosevelt</strong></div></section>
+</div>
+<div class="bottomline">
+<div class="bottomitem"><span class="sunicon">☼</span><div><small>Lever du soleil</small><b id="sunrise">--:--</b></div></div>
+<div class="bottomitem"><span class="elapsed"></span><div><small>Journée écoulée</small><b id="elapsed">--%</b></div></div>
+<div class="bottomitem"><span class="sunicon">☼</span><div><small>Coucher du soleil</small><b id="sunset">--:--</b></div></div>
+</div></div>
 <script>
-const $=id=>document.getElementById(id);
-function tick(){const d=new Date();$('time').textContent=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Indian/Reunion'}).format(d);$('date').textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Indian/Reunion'}).format(d)}
-tick();setInterval(tick,1000);
-const lat=-20.8789,lon=55.4481;
-const weatherCodes={0:'Ciel dégagé',1:'Principalement dégagé',2:'Partiellement nuageux',3:'Couvert',45:'Brouillard',48:'Brouillard givrant',51:'Bruine légère',53:'Bruine',55:'Bruine forte',61:'Pluie légère',63:'Pluie',65:'Pluie forte',80:'Averses',81:'Averses',82:'Fortes averses',95:'Orage'};
-async function loadWeather(){try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,apparent_temperature,weather_code&daily=sunrise,sunset&timezone=Indian%2FReunion');const j=await r.json();$('temp').textContent=Math.round(j.current.temperature_2m)+'°';$('weather').textContent=weatherCodes[j.current.weather_code]||'Conditions actuelles';$('feels').textContent='Ressenti '+Math.round(j.current.apparent_temperature)+'°';$('sunrise').textContent=j.daily.sunrise[0].slice(11,16);$('sunset').textContent=j.daily.sunset[0].slice(11,16);$('updated').textContent='Mis à jour à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}catch(e){$('weather').textContent='Météo momentanément indisponible'}}
-async function loadPrayers(){try{const d=new Date();const ds=[d.getDate(),d.getMonth()+1,d.getFullYear()].join('-');const r=await fetch('https://api.aladhan.com/v1/timingsByCity/'+ds+'?city=Saint-Denis&country=Reunion&method=3');const j=await r.json();const t=j.data.timings;const names=[['Fajr','Fajr'],['Dhuhur','Dhuhr'],['Asr','Asr'],['Maghrib','Maghrib'],['Isha','Isha']];$('prayers').innerHTML=names.map(([n,k])=>'<div class="prayer"><span>'+n+'</span><b>'+t[k].slice(0,5)+'</b></div>').join('')}catch(e){$('prayers').innerHTML='<div class="sub">Horaires indisponibles</div>'}}
-function moon(){const syn=29.530588853,known=Date.UTC(2000,0,6,18,14),age=((Date.now()-known)/86400000%syn+syn)%syn;const p=age/syn;const phases=['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘'];const names=['Nouvelle lune','Premier croissant','Premier quartier','Gibbeuse croissante','Pleine lune','Gibbeuse décroissante','Dernier quartier','Dernier croissant'];const i=Math.floor((p*8+.5)%8);$('moon').textContent=phases[i];$('moontext').textContent=names[i]}
-loadWeather();loadPrayers();moon();setInterval(loadWeather,900000);setInterval(loadPrayers,3600000);
+const $=id=>document.getElementById(id),tz='Indian/Reunion',lat=-20.8789,lon=55.4481;
+const fmt=(d,o)=>new Intl.DateTimeFormat('fr-FR',{...o,timeZone:tz}).format(d);
+function updateClock(){const d=new Date();$('hours').textContent=fmt(d,{hour:'2-digit',minute:'2-digit',hour12:false});$('seconds').textContent=':'+fmt(d,{second:'2-digit'});$('weekday').textContent=fmt(d,{weekday:'long'}).toUpperCase();$('longdate').textContent=fmt(d,{day:'2-digit',month:'long',year:'numeric'}).toUpperCase();renderCalendar(d)}
+function renderCalendar(d){const y=Number(fmt(d,{year:'numeric'})),m=Number(fmt(d,{month:'numeric'}))-1,day=Number(fmt(d,{day:'numeric'}));const first=new Date(y,m,1),offset=(first.getDay()+6)%7,total=new Date(y,m+1,0).getDate();$('monthTitle').textContent=fmt(first,{month:'long',year:'numeric'}).toUpperCase();const days=['LUN','MAR','MER','JEU','VEN','SAM','DIM'];let html=days.map(x=>'<div class="dow">'+x+'</div>').join('');for(let i=0;i<offset;i++)html+='<div></div>';for(let n=1;n<=total;n++)html+='<div class="'+(n===day?'today':'')+'">'+n+'</div>';$('calendar').innerHTML=html}
+updateClock();setInterval(updateClock,1000);
+const descriptions={0:'Ciel dégagé',1:'Principalement dégagé',2:'Partiellement nuageux',3:'Couvert',45:'Brouillard',48:'Brouillard givrant',51:'Bruine légère',53:'Bruine',55:'Bruine forte',61:'Pluie légère',63:'Pluie',65:'Pluie forte',80:'Averses',81:'Averses',82:'Fortes averses',95:'Orage'};
+async function loadWeather(){try{const u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,wind_speed_10m,uv_index,weather_code&daily=sunrise,sunset&timezone=Indian%2FReunion';const r=await fetch(u);if(!r.ok)throw Error();const j=await r.json(),c=j.current;$('temp').textContent=Math.round(c.temperature_2m);$('humidity').textContent=c.relative_humidity_2m+'%';$('wind').textContent=Math.round(c.wind_speed_10m)+' km/h';$('uv').textContent=Math.round(c.uv_index)+' '+(c.uv_index>=6?'ÉLEVÉ':'');$('weatherText').textContent=descriptions[c.weather_code]||'Conditions actuelles';$('weatherIcon').textContent=c.weather_code===0?'☾':c.weather_code<=3?'☁':'☂';$('sunrise').textContent=j.daily.sunrise[0].slice(11,16);$('sunset').textContent=j.daily.sunset[0].slice(11,16);const now=new Date(),sunrise=new Date(j.daily.sunrise[0]),sunset=new Date(j.daily.sunset[0]);const pct=Math.max(0,Math.min(100,(now-sunrise)/(sunset-sunrise)*100));$('elapsed').textContent=Math.round(pct)+'%'}catch(e){$('weatherText').textContent='Météo indisponible'}}
+async function loadPrayers(){try{const d=new Date(),ds=fmt(d,{day:'2-digit',month:'2-digit',year:'numeric'}).replaceAll('/','-');const r=await fetch('https://api.aladhan.com/v1/timingsByCity/'+ds+'?city=Saint-Denis&country=Reunion&method=3');if(!r.ok)throw Error();const t=(await r.json()).data.timings;const items=[['Fajr','Fajr','☼'],['Dhuhr','Dhuhr','☼'],['Asr','Asr','☼'],['Maghrib','Maghrib','☼'],['Isha','Isha','☾']];$('prayers').innerHTML=items.map(([n,k,ic])=>'<div class="prayer"><span>'+n+'</span><div class="picon">'+ic+'</div><b>'+t[k].slice(0,5)+'</b></div>').join('')}catch(e){$('prayers').innerHTML='<div style="grid-column:1/6;color:#9bbbd0;text-align:center">Horaires indisponibles</div>'}}
+function moon(){const syn=29.530588853,known=Date.UTC(2000,0,6,18,14),age=((Date.now()-known)/86400000%syn+syn)%syn,p=age/syn,illum=(1-Math.cos(2*Math.PI*p))/2;const names=['Nouvelle lune','Croissant','Premier quartier','Gibbeuse croissante','Pleine lune','Gibbeuse décroissante','Dernier quartier','Dernier croissant'];$('moonName').textContent=names[Math.floor((p*8+.5)%8)];$('moonAge').textContent='Âge : '+Math.round(p*100)+'%';$('moonBar').style.width=Math.round(illum*100)+'%'}
+loadWeather();loadPrayers();moon();setInterval(loadWeather,900000);setInterval(loadPrayers,3600000);setInterval(moon,3600000);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-if('wakeLock'in navigator){let lock;const request=()=>navigator.wakeLock.request('screen').then(x=>lock=x).catch(()=>{});request();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')request()})}
+if('wakeLock'in navigator){let wake;const request=()=>navigator.wakeLock.request('screen').then(x=>wake=x).catch(()=>{});request();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')request()})}
 </script></body></html>
